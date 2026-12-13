@@ -64,6 +64,11 @@ public:
 }
 
     int maximalRectangle(vector<vector<char>>& matrix) {
+
+         if(matrix.empty() || matrix[0].empty()){//empty matrix edge case
+            return 0;
+        }
+        
         int m = matrix.size();
         int n= matrix[0].size();
 
