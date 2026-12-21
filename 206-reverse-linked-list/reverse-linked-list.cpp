@@ -11,12 +11,14 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        if(head == NULL || head->next == NULL){
-            return head;
+        ListNode* prev = NULL;
+        ListNode* curr = head;
+        while(curr != NULL){
+            ListNode* nextNode = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = nextNode;
         }
-        ListNode* last = reverseList(head->next); // recursive and here last is our future head
-        head->next->next = head;
-        head->next = NULL;//breaking the link
-        return last;
+        return prev;
     }
 };
