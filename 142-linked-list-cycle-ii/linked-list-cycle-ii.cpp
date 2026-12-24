@@ -20,11 +20,11 @@ public:
         if(slow != fast) return NULL;// cycle is not present
 
 
-        ListNode* p = head;//cycle is present and we are searching for starting point
-        while(p != slow){
-            p = p->next;
+        ListNode* temp = head;//cycle is present and we are searching for starting point
+        while(temp != slow){// when temp == slow that is the starting point----for proof check video
+            temp = temp->next;
             slow = slow->next;
         }
-        return p;
+        return temp;// can return slow also
     }
 };
