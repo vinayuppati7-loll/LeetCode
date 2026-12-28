@@ -19,42 +19,40 @@ public:
     Node* copyRandomList(Node* head) {
         if(head == NULL) return NULL;
 
-        Node* temp = head;
+        //1) insert the new nodes in btw the original LL
+        Node* curr = head;
 
-        // Step 1: Create copied nodes and insert them next to original nodes
-        while(temp != NULL) {
-            Node* copy = new Node(temp->val);
-            copy->next = temp->next;
-            temp->next = copy;
-            temp = copy->next;
+        while(curr){
+            Node* currNext = curr->next; //B
+            curr-> next = new Node(curr->val);//A->B
+            curr->next->next = currNext;//A->x->B
+
+            curr = currNext;//curr = B
         }
 
-        // Step 2: Assign random pointers
-        temp = head;
-
-        while(temp != NULL) {
-            if(temp->random != NULL) {
-                temp->next->random = temp->random->next;
+        //2) deep copy of random pointers
+        curr = head;
+        while(curr && curr->next){
+            if(curr->random == NULL){
+                curr->next->random = NULL;
             }
+            else{
+                curr->next->random = curr->random->next;
+            }
+            curr = curr->next->next;
+        } 
 
-            temp = temp->next->next;
+        //3) separate the LL
+        Node* newHead = head->next;
+        Node* newCurr = newHead;
+        curr = head;
+        while(curr && newCurr){
+            curr->next = curr->next == NULL? NULL : curr->next->next;
+            newCurr->next = newCurr->next == NULL? NULL : newCurr->next->next;
+
+            curr = curr->next;
+            newCurr = newCurr->next;
         }
-
-        // Step 3: Separate original and copied linked lists
-        temp = head;
-        Node* dummy = new Node(0);
-        Node* copyTail = dummy;
-
-        while(temp != NULL) {
-            Node* copy = temp->next;
-
-            temp->next = copy->next;
-            copyTail->next = copy;
-            copyTail = copy;
-
-            temp = temp->next;
-        }
-
-        return dummy->next;
+        return newHead;
     }
 };
