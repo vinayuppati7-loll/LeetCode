@@ -10,45 +10,44 @@
  */
 class Solution {
 public:
-
-    ListNode* merge(ListNode* l1, ListNode* l2) {
-        ListNode* dummy = new ListNode(-1);
-        ListNode* temp = dummy;
+    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {
+        ListNode* dummyNode = new ListNode(-1);
+        ListNode* result = dummyNode;
 
         while(l1 != NULL && l2 != NULL) {
             if(l1->val <= l2->val) {
-                temp->next = l1;
+                result->next = l1;
                 l1 = l1->next;
             }
             else {
-                temp->next = l2;
+                result->next = l2;
                 l2 = l2->next;
             }
 
-            temp = temp->next;
+            result = result->next;
         }
 
-        if(l1 != NULL) temp->next = l1;
-        else temp->next = l2;
+        if(l1 != NULL) {
+            result->next = l1;
+        }
+        else {
+            result->next = l2;
+        }
 
-        return dummy->next;
+        return dummyNode->next;
     }
 
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        if(lists.empty()) return NULL;
-
-        while(lists.size() > 1) {
-            ListNode* l1 = lists[0];
-            ListNode* l2 = lists[1];
-
-            ListNode* merged = merge(l1, l2);
-
-            lists.erase(lists.begin());
-            lists.erase(lists.begin());
-
-            lists.push_back(merged);
+        if(lists.empty()) {
+            return NULL;
         }
 
-        return lists[0];
+        ListNode* head = lists[0];
+
+        for(int i = 1; i < lists.size(); i++) {
+            head = mergeTwoLists(head, lists[i]);
+        }
+
+        return head;
     }
 };
